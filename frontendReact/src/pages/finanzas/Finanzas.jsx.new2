@@ -1,0 +1,32 @@
+            }}
+          />
+        </Modal>
+      )}
+
+      {/* ====== Modal de Recordatorios ====== */}
+      {showModal && activeTab === 'recordatorios' && modalType === 'recordatorio' && (
+        <Modal
+          title={editingItem ? 'Editar Recordatorio' : 'Nuevo Recordatorio'}
+          onClose={() => setShowModal(false)}
+          width={720}
+        >
+          <RecordatorioForm
+            initialData={editingItem}
+            onCancel={() => setShowModal(false)}
+            onSubmit={async (payload) => {
+              if (editingItem) {
+                await updateRecordatorio(getRecordatorioId(editingItem), payload);
+                showToast('success', 'Recordatorio actualizado exitosamente');
+              } else {
+                await createRecordatorio(payload);
+                showToast('success', 'Recordatorio creado exitosamente');
+              }
+              setShowModal(false);
+              await fetchFinancialData('recordatorios');
+            }}
+          />
+        </Modal>
+      )}
+    </Container>
+  );
+}
